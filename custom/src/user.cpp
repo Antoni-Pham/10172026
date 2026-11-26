@@ -5,8 +5,8 @@
 #include "../include/subsystems.h"
 #include "../include/robot-config.h"
 
-volatile int selectedRollerColor = static_cast<int>(RollerColor::Red);
-int auton_selected = 1;
+volatile int selectedRollerColor = static_cast<int>(RollerColor::Blue);
+int auton_selected = 3;
 
 // Modify autonomous, driver, or pre-auton code below
 competition Competition;
@@ -239,6 +239,7 @@ void runDriver() {
     } else if (controller_1.ButtonX.pressing() && !toggleOn && !buttonX) {
       forward_sensitivity = 0.10;
       turning_sensitivity = 0.08;
+      toggleOptical.setLightPower(100, percent);
       toggle.spin(reverse, 12, volt);
       toggleOn = true;
       buttonX = true;
@@ -251,6 +252,7 @@ void runDriver() {
       forward_sensitivity = 0.10;
       turning_sensitivity = 0.08;
       toggle.spin(reverse, 6, volt);
+      toggleOptical.setLightPower(100, percent);
       toggleOn = true;
       l2 = true;
     } else if (controller_1.ButtonL2.pressing() && toggleOn && !l2) {
@@ -259,16 +261,19 @@ void runDriver() {
       toggle.stop(hold);
       toggleOn = false;
       l2 = true;
-    } else if (toggleOptical.isNearObject() && toggleOptical.value() > 180 && toggleOptical.value() < 210 && toggleOn && selectedRollerColor == static_cast<int>(RollerColor::Blue) && !l2) {
+      toggleOptical.setLightPower(0, percent);
+    } else if (toggleOptical.isNearObject() && toggleOptical.value() > 130 && toggleOptical.value() < 280 && toggleOn && selectedRollerColor == static_cast<int>(RollerColor::Blue) && !l2) {
       toggle.stop(hold);
       toggleOn = false;
       l2 = false;
+      toggleOptical.setLightPower(0, percent);
       forward_sensitivity = 0.07;
       turning_sensitivity = 0.05;
-    } else if (toggleOptical.isNearObject() && toggleOptical.value() > 5 && toggleOptical.value() < 45 && toggleOn && selectedRollerColor == static_cast<int>(RollerColor::Red) && !l2) {
+    } else if (toggleOptical.isNearObject() && ((toggleOptical.value() > 0 && toggleOptical.value() < 25) || toggleOptical.value() > 350) && toggleOn && selectedRollerColor == static_cast<int>(RollerColor::Red) && !l2) {
       toggle.stop(hold);
       toggleOn = false;
       l2 = false;
+      toggleOptical.setLightPower(0, percent);
       forward_sensitivity = 0.07;
       turning_sensitivity = 0.05;
     }
@@ -403,13 +408,14 @@ void rollerColorSelectorLoopAndAuton() {
       //red 5-45
     //yellow 60-90
     //blue 180-210
-      if (toggleOptical.value() > 5 && toggleOptical.value() < 45)
+    toggleOptical.setLightPower(100, percent);
+      if ((toggleOptical.value() > 0 && toggleOptical.value() < 25) || toggleOptical.value() > 350)
       {
         Brain.Screen.setPenColor(red);
-      } else if ( toggleOptical.value() > 60 && toggleOptical.value() < 90)
+      } else if ( toggleOptical.value() > 25 && toggleOptical.value() < 80)
       {
         Brain.Screen.setPenColor(yellow);
-      } else if (toggleOptical.value() > 180 && toggleOptical.value() < 210)
+      } else if (toggleOptical.value() > 130 && toggleOptical.value() < 280)
       {
         Brain.Screen.setPenColor(blue);
       } else {

@@ -585,11 +585,11 @@ void Pin3Quad1(int color){
   // resetPositionFront();
   // resetPositionRight();
   // wait(5, msec);
-  turnToPoint(22, -24, 1, 1500);
+  turnToPoint(23, -24, 1, 1500);
   lift.spin(fwd, -4, volt);
   //turnToPoint(22, -24, 1, 800);
   claw.spin(fwd, 5, volt);
-  moveToPoint(22, -24, 1, 450, false, 8);
+  moveToPoint(23, -24, 1, 450, false, 8);
   driveChassis(3, 3);
   Brain.resetTimer();
   while(clawDetect.value() > 90 && Brain.timer(msec) < 800){
@@ -629,10 +629,10 @@ void Pin3Quad1(int color){
   // wait(250,msec);
   // moveToPoint(24, -22.5, -1, 1000, true, 8);
   driveTo(-16, 1000, true, 8);
-  turnToPoint(47, -47, 1, 800);
+  turnToPoint(48, -47, 1, 800);
   claw.spin(fwd, 5, volt);
   lift.spin(fwd, -6, volt);
-  moveToPoint(47, -47, 1, 600, true, 6);
+  moveToPoint(48, -47, 1, 600, true, 6);
   //turnToPoint(52, -48, 1, 800);
   driveChassis(3, 3);
   Brain.resetTimer();
@@ -677,20 +677,22 @@ void PreloadQuad1(int color) {
   //claw.spin(fwd, 5, volt);
   //toggle 
   toggle.spin(reverse, 7, volt);
+  toggleOptical.setLightPower(100, percent);
   if (color == 1)
   {
-     while(toggleOptical.value() < 5 || toggleOptical.value() > 45){
+     while((toggleOptical.value() < 0 || toggleOptical.value() > 25) && toggleOptical.value() < 350){
     vex::task::sleep(10);
     }
   }
   if (color == 2)
   {
-     while(toggleOptical.value() < 180 || toggleOptical.value() > 210){
+     while(toggleOptical.value() < 130 || toggleOptical.value() > 280){
     vex::task::sleep(10);
     }
   }
   toggle.stop(hold);
   driveTo(16, 1000, true, 8);
+  toggleOptical.setLightPower(0, percent);
   turnToPoint(24, -46, 1, 1000);
   //lift.setVelocity(80, pct);
   liftSpinSensor(110, 80, false);
@@ -813,20 +815,22 @@ void PreloadQuad2(int color) {
   //claw.spin(fwd, 5, volt);
   //toggle 
   toggle.spin(reverse, 7, volt);
+  toggleOptical.setLightPower(100, percent);
   if (color == 1)
   {
-     while(toggleOptical.value() < 5 || toggleOptical.value() > 45){
+     while((toggleOptical.value() < 0 || toggleOptical.value() > 25) && toggleOptical.value() < 350){
     vex::task::sleep(10);
     }
   }
   if (color == 2)
   {
-     while(toggleOptical.value() < 180 || toggleOptical.value() > 210){
+     while(toggleOptical.value() < 130 || toggleOptical.value() > 280){
     vex::task::sleep(10);
     }
   }
   toggle.stop(hold);
   driveTo(14, 1000, true, 8);
+  toggleOptical.setLightPower(0, percent);
   turnToPoint(-24, -47, 1, 1000);
   //lift.setVelocity(80, pct);
   liftSpinSensor(110, 80, false);
