@@ -9,8 +9,6 @@
 
 #include "vex.h"
 #include "motor-control.h"
-#include "math.h"
-#include "../custom/include/autonomous.h"
 #include "../custom/include/user.h"
 
 using namespace vex;
@@ -30,7 +28,7 @@ using namespace vex;
 void pre_auton(void) {
   lift.spin(fwd,-10,volt);
   wait(500,msec);
-  while (abs(lift.velocity(percent))>2){
+  while (std::abs(lift.velocity(percent))>2){
     wait(10,msec);
   }
   lift.stop(hold);

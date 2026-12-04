@@ -144,6 +144,28 @@ double max_slew_decel_rev = 10;
 // Increase for more speed during boomerang
 double chase_power = 5;
 
+// Multiplies the IMU heading. Many V5 IMUs read a little off over full turns (e.g. 357 for 360).
+// 1.0 = no correction
+// Find the correct value by turning the robot 360 degrees x N times, then dividing 360 * N by the IMU reading.
+// For example, turn the robot by 360 degress 5 times. If the IMU reads 1790, imu_scale = (360 * 5) / 1790 = 1.0056.
+double imu_scale = 1.0093;
+
+// Specify the side of the robot that holds the two sensors for resetting the IMU rotation and heading.
+// This is used to determine whether to add or subtract the calculated tilt angle from the reference heading.
+DualSensorSide dual_sensor_side = DualSensorSide::FRONT;
+// Dual Sensor 1 is the one that is mounted on the left of the robot for FRONT and BACK dual_sensor_side,
+// or mounted on the front of the robot for LEFT and RIGHT dual_sensor_side.
+distance dual_sensor_1 = front_sensor;
+// Dual Sensor 2 is the one that is mounted on the right of the robot for FRONT and BACK dual_sensor_side,
+// or mounted on the back of the robot for LEFT and RIGHT dual_sensor_side.
+distance dual_sensor_2 = distance(PORT14);
+// Center-to-center distance between Dual Sensor 1 and Dual Sensor 2 (inches)
+double dual_sensor_spacing_inch = 6.0;
+// Add positive value if Dual Sensor 1 is recessed deeper than Dual Sensor 2
+double dual_sensor_1_offset_inch = 0.0;
+// Add positive value if Dual Sensor 2 is recessed deeper than Dual Sensor 1
+double dual_sensor_2_offset_inch = 0.0;
+
 // ============================================================================
 // DO NOT CHANGE ANYTHING BELOW
 // ============================================================================

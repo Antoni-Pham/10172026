@@ -389,7 +389,7 @@ void MatchloadFar() {
 
   //turnToAngle(180, 3000, true, 12);
   
-    driveChassis(5,5);
+  driveChassis(5,5);
   for(i = 0; i < 4; i++){
     claw.spin(fwd, 5, volt);
     clawRotator.spin(fwd,3,volt);
@@ -409,12 +409,12 @@ void MatchloadFar() {
       }
     }
     if (i > 0) {
-    //boomerang(58,-54,1,180,0.2,2000,true,8);
-    driveChassis(5,5);
-    clawRotator.spin(fwd,-3,volt);
-    while(front_sensor.value() > 180 && Brain.timer(msec) < 1500){
-      vex::task::sleep(10);
-    }
+      //boomerang(58,-54,1,180,0.2,2000,true,8);
+      driveChassis(5,5);
+      clawRotator.spin(fwd,-3,volt);
+      while(front_sensor.value() > 180 && Brain.timer(msec) < 1500){
+        vex::task::sleep(10);
+      }
     }
     wait(50,msec);
     driveChassis(-2,-2);
@@ -555,23 +555,23 @@ void MatchloadFar() {
     turnToAngle(180, 1000, true, 8);
     clawRotator.spin(fwd,3,volt);
     */
-  }
+}
 
 void ToggleFar() {
-    resetPositionLeft();
-    resetPositionFront();
-    wait(10,msec);
-    moveToPoint(x_pos+6.5, 1,-1,3000,false,12);
-    moveToPoint(x_pos-2, -6, 1,1500,false,8);
-    turnToAngle(270,600,true,10);
-    driveChassis(-6,-6);
-    toggle.spin(reverse, 9, volt);
-     while(toggleOptical.value() < 5 || toggleOptical.value() > 45){
-       vex::task::sleep(10);
-     }
-    toggle.stop(hold);
-    moveToPoint(18,0,1,2000,true,12);  
+  resetPositionLeft();
+  resetPositionFront();
+  wait(10,msec);
+  moveToPoint(x_pos+6.5, 1,-1,3000,false,12);
+  moveToPoint(x_pos-2, -6, 1,1500,false,8);
+  turnToAngle(270,600,true,10);
+  driveChassis(-6,-6);
+  toggle.spin(reverse, 9, volt);
+  while(toggleOptical.value() < 5 || toggleOptical.value() > 45){
+    vex::task::sleep(10);
   }
+  toggle.stop(hold);
+  moveToPoint(18,0,1,2000,true,12);  
+}
 
 void Pin3Quad1(int color){
   // x_pos = 4.25;
@@ -589,7 +589,14 @@ void Pin3Quad1(int color){
   lift.spin(fwd, -4, volt);
   //turnToPoint(22, -24, 1, 800);
   claw.spin(fwd, 5, volt);
-  moveToPoint(23, -24, 1, 450, false, 8);
+  float wantedX = 24;
+  float wantedY = -24;
+  float slope = (y_pos - wantedY) / (x_pos - wantedX);
+  float yIntercept = wantedY - slope * wantedX;
+  float xTarget = 18;
+  float yTarget = slope * xTarget + yIntercept;
+  moveToPoint(xTarget, yTarget, 1, 2000, false, 6);
+  //moveToPoint(23, -24, 1, 450, false, 8);
   driveChassis(3, 3);
   Brain.resetTimer();
   while(clawDetect.value() > 90 && Brain.timer(msec) < 800){
@@ -632,7 +639,14 @@ void Pin3Quad1(int color){
   turnToPoint(48, -47, 1, 800);
   claw.spin(fwd, 5, volt);
   lift.spin(fwd, -6, volt);
-  moveToPoint(48, -47, 1, 600, true, 6);
+  wantedX = 48;
+  wantedY = -47;
+  slope = (y_pos - wantedY) / (x_pos - wantedX);
+  yIntercept = wantedY - slope * wantedX;
+  xTarget = 36;
+  yTarget = slope * xTarget + yIntercept;
+  moveToPoint(xTarget, yTarget, 1, 2000, false, 6);
+  //moveToPoint(48, -47, 1, 600, true, 6);
   //turnToPoint(52, -48, 1, 800);
   driveChassis(3, 3);
   Brain.resetTimer();
@@ -670,6 +684,7 @@ void Pin3Quad1(int color){
   claw.spin(fwd, 0, volt);
   //Finish Stacking Game Piece
 }
+
 void PreloadQuad1(int color) {
   x_pos = 4.25;
   y_pos = -62.5;
@@ -680,23 +695,23 @@ void PreloadQuad1(int color) {
   toggleOptical.setLightPower(100, percent);
   if (color == 1)
   {
-     while((toggleOptical.value() < 0 || toggleOptical.value() > 25) && toggleOptical.value() < 350){
-    vex::task::sleep(10);
+    while((toggleOptical.value() < 0 || toggleOptical.value() > 25) && toggleOptical.value() < 350){
+      vex::task::sleep(10);
     }
   }
   if (color == 2)
   {
-     while(toggleOptical.value() < 130 || toggleOptical.value() > 280){
-    vex::task::sleep(10);
+    while(toggleOptical.value() < 130 || toggleOptical.value() > 280){
+      vex::task::sleep(10);
     }
   }
   toggle.stop(hold);
-  driveTo(16, 1000, true, 8);
+  driveTo(15, 1000, true, 8);
   toggleOptical.setLightPower(0, percent);
-  turnToPoint(24, -46, 1, 1000);
+  turnToPoint(24, -48, 1, 1000);
   //lift.setVelocity(80, pct);
   liftSpinSensor(110, 80, false);
-  moveToPoint(24, -45, 1, 500, true, 5);
+  moveToPoint(24, -48, 1, 500, true, 5);
   driveChassis(3, 3);
   wait(500, msec);
   lift.spin(fwd, -4, volt);
@@ -711,6 +726,7 @@ void PreloadQuad1(int color) {
   driveChassis(-5, -5);
   wait(150,msec);
 }
+
 void Pin3Quad2(int color) {
   PreloadQuad2(color);
   //lift.spinToPosition(128 , deg, true);
@@ -818,14 +834,14 @@ void PreloadQuad2(int color) {
   toggleOptical.setLightPower(100, percent);
   if (color == 1)
   {
-     while((toggleOptical.value() < 0 || toggleOptical.value() > 25) && toggleOptical.value() < 350){
-    vex::task::sleep(10);
+    while((toggleOptical.value() < 0 || toggleOptical.value() > 25) && toggleOptical.value() < 350){
+      vex::task::sleep(10);
     }
   }
   if (color == 2)
   {
-     while(toggleOptical.value() < 130 || toggleOptical.value() > 280){
-    vex::task::sleep(10);
+    while(toggleOptical.value() < 130 || toggleOptical.value() > 280){
+      vex::task::sleep(10);
     }
   }
   toggle.stop(hold);
@@ -849,6 +865,91 @@ void PreloadQuad2(int color) {
   driveChassis(-5, -5);
   wait(150,msec);
 }
+
+// Safety Thresholds
+const double MAX_WALL_DIST_INCH  = 24.0; // Ignore readings farther than 24 inches (reduces angle error)
+const double MIN_WALL_DIST_INCH  = 1.5;  // Ignore readings inside sensor blind zone
+const double MAX_CORRECTION_DEGREE = 15.0; // Reject reset if difference exceeds 15 deg (e.g., stray game piece)
+
+/**
+ * Computes true heading from dual distance sensors and updates Inertial.rotation()
+ * without losing completed 360-degree turns.
+ *
+ * @param wall_ref_degree  The robot's heading (or rotation, either works) in degrees if
+ *   the dual distance sensor side is parallel with the wall that the sensors are facing.
+ * @return  true if rotation was updated, false if readings were rejected
+ */
+bool resetRotationAndHeadingFromWall(double wall_ref_degree) {
+  // Check that both sensors actually detect an object
+  bool dual_sensor_1_detected = dual_sensor_1.isObjectDetected();
+  bool dual_sensor_2_detected = dual_sensor_2.isObjectDetected();
+  if (!dual_sensor_1_detected || !dual_sensor_2_detected) {
+    logger.warning(
+      "At least one distance sensor does not detect an object. Reset rejected. sensor_1_detected=%d, sensor_2_detected=%d",
+      dual_sensor_1_detected, dual_sensor_2_detected
+    );
+    return false;
+  }
+
+  // Read distances in inches and apply physical mounting offsets
+  double d1 = dual_sensor_1.objectDistance(inches) + dual_sensor_1_offset_inch;
+  double d2 = dual_sensor_2.objectDistance(inches) + dual_sensor_2_offset_inch;
+
+  // Reject out-of-range readings
+  if (d1 < MIN_WALL_DIST_INCH || d1 > MAX_WALL_DIST_INCH ||
+      d2 < MIN_WALL_DIST_INCH || d2 > MAX_WALL_DIST_INCH) {
+    logger.warning("Distance readings out of range. Reset rejected. d1=%.2f, d2=%.2f", d1, d2);
+    return false;
+  }
+
+  // Calculate tilt angle relative to the wall (in degrees)
+  double tilt_deg = atan2(d1 - d2, dual_sensor_spacing_inch) * (180.0 / M_PI);
+
+  // Convert tilt angle to true field heading based on mounting side
+  double true_heading = wall_ref_degree;
+  switch (dual_sensor_side) {
+    case DualSensorSide::LEFT:
+    case DualSensorSide::FRONT:
+      true_heading = wall_ref_degree + tilt_deg;
+      break;
+    case DualSensorSide::RIGHT:
+    case DualSensorSide::BACK:
+      true_heading = wall_ref_degree - tilt_deg;
+      break;
+    default:
+      logger.error("Invalid dual_sensor_side value: %d", static_cast<int>(dual_sensor_side));
+      return false;
+  }
+
+  // Compute shortest wrapped error in [-180, 180] to preserve multi-turn rotation
+  double current_rot = inertial_sensor.rotation(degrees);
+  double error = remainder(true_heading - current_rot, 360.0);
+
+  // Sanity check: avoid resetting if a game piece or another robot blocked one beam
+  if (fabs(error) > MAX_CORRECTION_DEGREE) {
+    logger.warning(
+      "Rotation error too large. Reset rejected. current_rot=%.2f, true_heading=%.2f, error=%.2f",
+      current_rot, true_heading, error
+    );
+    return false;
+  }
+
+  // Apply correction to Inertial rotation
+  logger.info("Resetting Inertial rotation from %.2f to %.2f degrees (error=%.2f)", current_rot, current_rot + error, error);
+  inertial_sensor.setRotation(current_rot + error, degrees);
+
+  // Wrap true_heading cleanly into [0, 360)
+  double wrapped_heading = fmod(true_heading, 360.0);
+  if (wrapped_heading < 0.0) {
+    wrapped_heading += 360.0;
+  }
+
+  logger.info("Resetting Inertial heading to %.2f degrees", wrapped_heading);
+  inertial_sensor.setHeading(wrapped_heading, degrees);
+
+  return true;
+}
+
 
 /*
  * armPID

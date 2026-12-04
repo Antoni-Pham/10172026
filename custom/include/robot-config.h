@@ -1,3 +1,5 @@
+#pragma once
+
 using namespace vex;
 
 // Format: extern device deviceName;
@@ -71,6 +73,23 @@ extern double max_slew_decel_fwd;
 extern double max_slew_accel_rev;
 extern double max_slew_decel_rev;
 extern double chase_power;
+
+extern double imu_scale;
+
+// Enum for the robot side that holds the two sensors for setting the IMU rotation and heading
+enum class DualSensorSide {
+  LEFT,
+  RIGHT,
+  FRONT,
+  BACK
+};
+
+extern DualSensorSide dual_sensor_side;
+extern distance dual_sensor_1;
+extern distance dual_sensor_2;
+extern double dual_sensor_spacing_inch;
+extern double dual_sensor_1_offset_inch;
+extern double dual_sensor_2_offset_inch;
 
 /**
  * Used to initialize code/tasks/devices added using tools in VEXcode Pro.

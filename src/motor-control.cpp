@@ -83,12 +83,11 @@ double normalizeTarget(double angle) {
 }
 
 /*
- * Returns the current inertial sensor heading in degrees.
- * - normalize: If true, normalizes the heading (not used in this implementation).
+ * Returns the current inertial sensor heading in degrees, corrected by imu_scale.
  */
 double getInertialHeading() {
-  // Get inertial sensor rotation in degrees
-  return inertial_sensor.rotation(degrees);
+  // Get inertial sensor rotation in degrees and apply IMU scale correction
+  return inertial_sensor.rotation(degrees) * imu_scale; 
 }
 
 // ============================================================================

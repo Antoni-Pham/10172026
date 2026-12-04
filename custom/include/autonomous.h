@@ -1,3 +1,5 @@
+#pragma once    
+
 // Format: returnType functionName();
 void exampleAuton2();
 void WallAuton();
@@ -9,3 +11,5 @@ void Skills();
 void MatchloadFar();
 void ToggleFar();
 void tipMovement(double timeout_msec);
+
+bool resetRotationAndHeadingFromWall(double wall_ref_degree);

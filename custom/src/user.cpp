@@ -5,8 +5,8 @@
 #include "../include/subsystems.h"
 #include "../include/robot-config.h"
 
-volatile int selectedRollerColor = static_cast<int>(RollerColor::Blue);
-int auton_selected = 3;
+volatile int selectedRollerColor = static_cast<int>(RollerColor::Red);
+int auton_selected = 1;
 
 // Modify autonomous, driver, or pre-auton code below
 competition Competition;
