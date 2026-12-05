@@ -56,6 +56,17 @@ struct PoseMovement {
   float liftAngle;
   float liftSpeed;
   bool liftWait;
+  
+float calculateClosePointY(float targetX, float targetY, float closeX) {
+  float slope = (y_pos - targetY) / (x_pos - targetX);
+  float yIntercept = targetY - slope * targetX;
+  return slope * closeX + yIntercept;
+}
+float calculateClosePointX(float targetX, float targetY, float closeY) {
+  float slope = (y_pos - targetY) / (x_pos - targetX);
+  float yIntercept = targetY - slope * targetX;
+  return (closeY - yIntercept) / slope;
+}
 
 void liftSpinSensor(float angle, double speed, bool wait) {
   printf("begin lift tracker position: %.2f\n", liftTracker.position(degrees));
@@ -304,27 +315,20 @@ volatile int i = 0;
 
 void Skills() {
   Pin3Quad1(1);
-  lift.spinToPosition(-2, degrees, false);
-  driveTo(-11, 1000, true, 10);
-  turnToAngle(-55, 2000, true, 10);
-  driveTo(52, 10000, true, 10);
-  return;
   // startTipMovementAsync();
   lift.spin(fwd, -4, volt);
   driveChassis(-6,-6);
-  wait(300,msec);
-  swing(270,-1,600,true,10);
-  wait(10,msec);
+  wait(400,msec);
+  stopChassis(brake);
+  wait(200,msec);
+  turnToAngle(270,1000,true,5);
+  wait(200,msec);
   resetPositionBack();
-  wait(10,msec);
-  moveToPoint(58,y_pos,-1,2000,true, 6);
-  turnToAngle(180,2000,true,10);
+  resetPositionLeft();
+  moveToPoint(56,y_pos,-1,2000,true, 6);
+  turnToAngle(180,2000,true,8);
   claw.spin(fwd,5,volt);
   for (i = 0; i < 2; i++) { 
-    wait(10,msec);
-    resetPositionLeft();
-    resetPositionFront();
-    wait(10,msec);
     // moveToPoint(60, -55, 1, 1000, false,6);
     driveChassis(5,5);
     Brain.resetTimer();
@@ -334,12 +338,14 @@ void Skills() {
       vex::task::sleep(10);
     }
     wait(50,msec);
+    resetPositionLeft();
+    resetPositionFront();
     driveChassis(-2,-2);
     wait(110,msec);
     clawRotator.spin(fwd, 6, volt);
     wait(400,msec);
     driveChassis(-5, -5);
-    wait(200, msec);
+    wait(250, msec);
     // vex::thread([](){
     //   lift.setVelocity(80, pct);
     //   if (i == 0){
@@ -350,14 +356,16 @@ void Skills() {
     //       vex::wait(500, msec);
     //   } return 0;
     // });
-    if (i == 0){
-          liftSpinSensor(400, 80, false);
-      } else if (i == 1) {
-          liftSpinSensor(520, 80, false);
-      }
-    moveToPoint(40, -54, 1, 1000, true, 9);
-    driveToHeading(17, 275, 700, false, 4.8);
-    driveToHeading(10, 275, 400, false, 2);
+    liftSpinSensor(600 + i * 120, 80, false);
+    stopChassis(brake);
+    wait(200,msec);
+    turnToPoint(24, -50, 1, 1000);
+    moveToPoint(32, calculateClosePointY(24, -50, 32), 1, 1000, false, 8);
+    //moveToPoint(40, -54, 1, 1000, true, 9);
+    // driveToHeading(17, 275, 700, false, 4.8);
+    // driveToHeading(10, 275, 400, false, 2);
+    driveChassis(4,4);
+    wait(300,msec);
     // startTipMovementAsync();
     lift.spin(fwd, -4.5, volt);
     wait(350, msec);
@@ -585,17 +593,11 @@ void Pin3Quad1(int color){
   // resetPositionFront();
   // resetPositionRight();
   // wait(5, msec);
-  turnToPoint(23, -24, 1, 1500);
+  turnToPoint(24, -24, 1, 1500);
   lift.spin(fwd, -4, volt);
   //turnToPoint(22, -24, 1, 800);
   claw.spin(fwd, 5, volt);
-  float wantedX = 24;
-  float wantedY = -24;
-  float slope = (y_pos - wantedY) / (x_pos - wantedX);
-  float yIntercept = wantedY - slope * wantedX;
-  float xTarget = 18;
-  float yTarget = slope * xTarget + yIntercept;
-  moveToPoint(xTarget, yTarget, 1, 2000, false, 6);
+  moveToPoint(17, calculateClosePointY(24, -24, 17), 1, 2000, false, 8);
   //moveToPoint(23, -24, 1, 450, false, 8);
   driveChassis(3, 3);
   Brain.resetTimer();
@@ -616,11 +618,12 @@ void Pin3Quad1(int color){
   //   return 0; });
   //turnToPoint(27, -48, 1, 900);
   //driveToHeading(8, 180, 600, true, 10);
-  turnToPoint(25, -48, 1, 1500);
-  moveToPoint(26, -48, 1, 650, true, 6);
+  turnToPoint(23, -48, 1, 1500);
+  //moveToPoint(26, -48, 1, 650, true, 6);
+  moveToPoint(calculateClosePointX(23, -48, -40), -40, 1, 2000, false, 6);
   //moveToPoint(-40,-20,1,1000,false,8);
   driveChassis(3, 3);
-  wait(500,msec);
+  wait(200,msec);
   // driveChassis(-1.7,-1.7);
   // wait(150,msec);
   // stopChassis(brake);
@@ -636,21 +639,15 @@ void Pin3Quad1(int color){
   // wait(250,msec);
   // moveToPoint(24, -22.5, -1, 1000, true, 8);
   driveTo(-16, 1000, true, 8);
-  turnToPoint(48, -47, 1, 800);
+  turnToPoint(47, -48, 1, 800);
   claw.spin(fwd, 5, volt);
   lift.spin(fwd, -6, volt);
-  wantedX = 48;
-  wantedY = -47;
-  slope = (y_pos - wantedY) / (x_pos - wantedX);
-  yIntercept = wantedY - slope * wantedX;
-  xTarget = 36;
-  yTarget = slope * xTarget + yIntercept;
-  moveToPoint(xTarget, yTarget, 1, 2000, false, 6);
+  moveToPoint(41, calculateClosePointY(47, -48, 41), 1, 2000, false, 6);
   //moveToPoint(48, -47, 1, 600, true, 6);
   //turnToPoint(52, -48, 1, 800);
   driveChassis(3, 3);
   Brain.resetTimer();
-  while (clawDetect.value() > 90 && Brain.timer(msec) < 1200){
+  while (clawDetect.value() > 90 && Brain.timer(msec) < 800){
     vex::task::sleep(10);
   }
   wait(300, msec);
@@ -667,10 +664,11 @@ void Pin3Quad1(int color){
   //moveToPoint(-24, -48, 1, 1100, true, 4);
   // driveToHeading(17, 275, 700, false, 10);
   // driveToHeading(14, 275, 1000, false, 5);
-  turnToPoint(24, -51, 1, 2000);
-  moveToPoint(24, -50.5, 1, 670, true, 6);
+  turnToPoint(23, -49.4, 1, 2000);
+  //moveToPoint(24, -50.5, 1, 670, true, 6);
+  moveToPoint(28, calculateClosePointY(23, -49.4, 28), 1, 2000, false, 8);
   //moveToPoint(-40,-20,1,1000,false,8);
-  driveChassis(3.2, 3.2);
+  driveChassis(3, 3);
   wait(450,msec);
   // driveChassis(-1.7,-1.7);
   // wait(150,msec);
@@ -706,14 +704,15 @@ void PreloadQuad1(int color) {
     }
   }
   toggle.stop(hold);
-  driveTo(15, 1000, true, 8);
+  driveTo(17, 1000, true, 8);
   toggleOptical.setLightPower(0, percent);
-  turnToPoint(24, -48, 1, 1000);
+  turnToPoint(24, -47, 1, 1000);
   //lift.setVelocity(80, pct);
   liftSpinSensor(110, 80, false);
-  moveToPoint(24, -48, 1, 500, true, 5);
+  //moveToPoint(24, -48, 1, 500, true, 5);
+  moveToPoint(17, calculateClosePointY(24, -47, 17), 1, 1000, false, 7);
   driveChassis(3, 3);
-  wait(500, msec);
+  wait(200, msec);
   lift.spin(fwd, -4, volt);
   wait(100, msec);
   driveChassis(-0.65, -0.65);
