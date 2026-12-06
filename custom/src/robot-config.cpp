@@ -81,11 +81,11 @@ double wheel_distance_in = (36.0 / 48.0) * 2.75 * M_PI;
 double distance_kp = 1.5, distance_ki = 0.01, distance_kd = 20;
 double sensor_distance_kp = 2, sensor_distance_ki = 0.0, sensor_distance_kd = 7.5;
 double turn_kp = 0.5, turn_ki = 0.01, turn_kd = 3.4;
-double turn_to_point_kp = 0.5, turn_to_point_ki = 0, turn_to_point_kd = 3.4;
+double turn_to_point_kp = 0.5, turn_to_point_ki = 0, turn_to_point_kd = 3.6;
 double tip_kp = 0.8, tip_ki = 0.0, tip_kd = 1.5;
 //0.8, 0, 4 jerky
 //0.05, 0, 0.5 not jerky
-double heading_correction_kp = 0.6, heading_correction_ki = 0, heading_correction_kd = 3;
+double heading_correction_kp = 0.7, heading_correction_ki = 0, heading_correction_kd = 4;
 
 // Enable or disable the use of tracking wheels
 bool using_horizontal_tracker = false;  // Set to true if a horizontal tracking wheel is installed and used for odometry
@@ -131,7 +131,7 @@ bool heading_correction = true; // Use heading correction when the bot is statio
 bool dir_change_start = false;   // Less accel/decel due to expecting direction change at start of movement
 bool dir_change_end = false;     // Less accel/decel due to expecting direction change at end of movement
 
-double min_output = 10; // Minimum output voltage to motors while chaining movements
+double min_output = 2.5; // Minimum output voltage to motors while chaining movements
 
 // Maximum allowed change in voltage output per 10 msec during movement
 double max_slew_accel_fwd = 24;

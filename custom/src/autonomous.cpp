@@ -309,6 +309,11 @@ void exampleAuton() {
 void exampleAuton2(){
   //driveTo(24, 2000, true, 8);
   //moveToPoint(24, 24, 1, 10000, true, 12);
+  claw.spin(fwd, 5, volt);
+  clawRotator.spin(fwd, 4, volt);
+  liftSpinSensor(600, 20, false);
+  wait(400, msec);
+  turnToAngle(90, 2000);
 }
 
 volatile int i = 0;
@@ -321,7 +326,7 @@ void Skills() {
   wait(400,msec);
   stopChassis(brake);
   wait(200,msec);
-  turnToAngle(270,1000,true,5);
+  turnToAngle(270,1000,true, 6);
   wait(200,msec);
   resetPositionBack();
   resetPositionLeft();
@@ -342,10 +347,10 @@ void Skills() {
     resetPositionFront();
     driveChassis(-2,-2);
     wait(110,msec);
+    lift.spin(fwd, 0.5, volt);
     clawRotator.spin(fwd, 6, volt);
     wait(400,msec);
-    driveChassis(-5, -5);
-    wait(250, msec);
+    driveTo(-8, 1000, true, 5);
     // vex::thread([](){
     //   lift.setVelocity(80, pct);
     //   if (i == 0){
@@ -356,11 +361,11 @@ void Skills() {
     //       vex::wait(500, msec);
     //   } return 0;
     // });
-    liftSpinSensor(600 + i * 120, 80, false);
+    liftSpinSensor(620 + i * 200, 35, false);
     stopChassis(brake);
     wait(200,msec);
-    turnToPoint(24, -50, 1, 1000);
-    moveToPoint(32, calculateClosePointY(24, -50, 32), 1, 1000, false, 8);
+    turnToPoint(24, -49.5, 1, 1000);
+    moveToPoint(33, calculateClosePointY(24, -49.5, 33), 1, 2000, false, 8);
     //moveToPoint(40, -54, 1, 1000, true, 9);
     // driveToHeading(17, 275, 700, false, 4.8);
     // driveToHeading(10, 275, 400, false, 2);
@@ -371,6 +376,7 @@ void Skills() {
     wait(350, msec);
     lift.stop(hold);
     stopChassis(brake);
+
     clawRotator.spin(fwd, -4, volt);  
     claw.spin(fwd, 0, volt);
     driveChassis(-5,-5);
@@ -380,14 +386,16 @@ void Skills() {
     claw.spin(fwd, 5, volt);
     // startTipMovementAsync();
     lift.spin(fwd, -4, volt);
-    driveChassis(-3,-3);
-    wait(300,msec);
-    swing(270,-1,2000,true,12);
-    wait(10,msec);
+    driveChassis(-6,-6);
+    wait(400,msec);
+    stopChassis(brake);
+    wait(200,msec);
+    turnToAngle(270,400,true, 6);
+    wait(200,msec);
     resetPositionBack();
-    wait(10,msec);
-    moveToPoint(58,y_pos,-1,2000,true,6);
-    turnToAngle(177.5,2000,true, 8);
+    resetPositionLeft();
+    moveToPoint(56,y_pos,-1,2000,true,6);
+    turnToAngle(180,2000,true, 8);
   }
   MatchloadFar();
   ToggleFar();
@@ -402,9 +410,6 @@ void MatchloadFar() {
     claw.spin(fwd, 5, volt);
     clawRotator.spin(fwd,3,volt);
     lift.spin(fwd, -4, volt);
-    if (i == 0) {
-      liftSpinSensor(30, 50, false);
-    }
     wait(100,msec);
     resetPositionLeft();
     resetPositionFront();
@@ -607,7 +612,7 @@ void Pin3Quad1(int color){
   wait(450, msec);
   clawRotator.spin(fwd, 9, volt);
   lift.stop(hold);
-  liftSpinSensor(250, 80, false);
+  liftSpinSensor(250, 30, false);
   // vex::thread([]
   //             {
   //   wait(200,msec);
@@ -620,7 +625,7 @@ void Pin3Quad1(int color){
   //driveToHeading(8, 180, 600, true, 10);
   turnToPoint(23, -48, 1, 1500);
   //moveToPoint(26, -48, 1, 650, true, 6);
-  moveToPoint(calculateClosePointX(23, -48, -40), -40, 1, 2000, false, 6);
+  moveToPoint(calculateClosePointX(23, -48, -40), -40, 1, 2000, false, 8);
   //moveToPoint(-40,-20,1,1000,false,8);
   driveChassis(3, 3);
   wait(200,msec);
@@ -658,7 +663,7 @@ void Pin3Quad1(int color){
   claw.spin(fwd, 4, volt);
   lift.stop(hold);
   stopChassis(hold);
-  liftSpinSensor(480, 80, false);
+  liftSpinSensor(480, 30, false);
   //turnToPoint(24, -51, 1, 2000);
   //turnToAngle(185, 800);
   //moveToPoint(-24, -48, 1, 1100, true, 4);
